@@ -10,6 +10,14 @@ import Modelo.*;
 import Planos.*;
 import Relatorios.*;
 
+/**
+ * Coordena as operações do GiroBlu: cadastros, consultas, início e
+ * encerramento de viagens, relatório de faturamento e persistência.
+ * <p>
+ * Não concentra regras de veículo, estação, plano ou carteira: apenas chama
+ * cada objeto na ordem certa, validando tudo antes de alterar qualquer estado.
+ */
+
 public class Sistema {
 
     // ==================== ATRIBUTOS ====================
@@ -23,6 +31,11 @@ public class Sistema {
 
     // ==================== CONSTRUTOR ====================
     // Status: IMPLEMENTADO
+
+    /**
+     * Cria o sistema com as listas vazias e os três planos disponíveis,
+     * criados uma única vez e compartilhados por todos os usuários.
+     */
 
     public Sistema() {
         this.estacoes = new ArrayList<>();
@@ -504,7 +517,7 @@ public class Sistema {
         return new RelatorioFaturamento(dataInicial, dataFinal, quantidadeViagens, faturamentoPorTipo);
     }
 
-    // ==================== PERSISTÊNCIA ====================
+        // ==================== PERSISTÊNCIA ====================
     // Status: IMPLEMENTADO
     //
     // ORDEM DE GRAVAÇÃO/LEITURA (não mudar!):
@@ -525,8 +538,9 @@ public class Sistema {
             pasta.mkdirs(); // cria a pasta
         }
 
-        try (ObjectOutputStream saida = new ObjectOutputStream(
-                new FileOutputStream(arquivo))) {
+        // Os dois streams são recursos separados: se o segundo falhar, o primeiro também é fechado
+        try (FileOutputStream arquivoSaida = new FileOutputStream(arquivo);
+                ObjectOutputStream saida = new ObjectOutputStream(arquivoSaida)) {
 
             saida.writeObject(estacoes); 
             saida.writeObject(veiculos);
@@ -554,8 +568,10 @@ public class Sistema {
             return;
         }
 
-        try (ObjectInputStream entrada = new ObjectInputStream(
-                new FileInputStream(arquivo))) {
+        // Os dois streams são recursos separados: se o arquivo estiver corrompido,
+        // o ObjectInputStream falha ao ser criado, mas o arquivo é fechado mesmo assim
+        try (FileInputStream arquivoEntrada = new FileInputStream(arquivo);
+                ObjectInputStream entrada = new ObjectInputStream(arquivoEntrada)) {
 
             estacoes = (ArrayList<Estacao>) entrada.readObject();
             veiculos = (ArrayList<Veiculo>) entrada.readObject();

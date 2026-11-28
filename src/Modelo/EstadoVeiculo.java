@@ -1,5 +1,6 @@
 package Modelo;
 
+/** Estados possíveis de um veículo. */
 public enum EstadoVeiculo {
 
     DISPONIVEL("Disponível"),
@@ -12,6 +13,7 @@ public enum EstadoVeiculo {
         this.descricao = descricao;
     }
 
+    /** @return a descrição legível, usada na interface gráfica */
     @Override
     public String toString() {
         return descricao;
