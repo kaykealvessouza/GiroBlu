@@ -8,6 +8,11 @@ import java.util.List;
 import Excecoes.EstacaoLotadaException;
 import Excecoes.VeiculoNaoEncontradoException;
 
+/**
+ * Estação onde os veículos ficam estacionados, com capacidade máxima de vagas.
+ * <p>
+ * Veículos em manutenção continuam ocupando vaga.
+ */
 public class Estacao implements Serializable{
 
     // ==================== ATRIBUTOS ====================
@@ -20,6 +25,13 @@ public class Estacao implements Serializable{
     // ==================== CONSTRUTOR ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Cria uma estação vazia.
+     *
+     * @param nome             nome da estação
+     * @param capacidadeMaxima número máximo de veículos, maior que zero
+     * @throws IllegalArgumentException se o nome for vazio ou a capacidade não for positiva
+     */
     public Estacao(String nome, int capacidadeMaxima) {
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("O nome da estação não pode ser vazio.");
@@ -37,6 +49,13 @@ public class Estacao implements Serializable{
     // ==================== ADICIONAR VEÍCULO ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Estaciona um veículo na estação.
+     *
+     * @param veiculo veículo a estacionar
+     * @throws EstacaoLotadaException   se não houver vaga
+     * @throws IllegalArgumentException se o veículo for nulo ou já estiver nesta estação
+     */
     public void adicionarVeiculo(Veiculo veiculo) throws EstacaoLotadaException {
 
         if (veiculo == null) {
@@ -56,6 +75,13 @@ public class Estacao implements Serializable{
     // ==================== REMOVER VEÍCULO ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Retira um veículo da estação.
+     *
+     * @param veiculo veículo a retirar
+     * @throws VeiculoNaoEncontradoException se o veículo não estiver nesta estação
+     * @throws IllegalArgumentException      se o veículo for nulo
+     */
     public void removerVeiculo(Veiculo veiculo) throws VeiculoNaoEncontradoException {
         if (veiculo == null) {
             throw new IllegalArgumentException("O veículo não pode ser nulo.");
@@ -72,6 +98,11 @@ public class Estacao implements Serializable{
     // ==================== CONSULTAR VAGAS DISPONÍVEIS ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Calcula as vagas livres. Veículos em manutenção também ocupam vaga.
+     *
+     * @return a capacidade máxima menos os veículos estacionados
+     */
     public int consultarVagasDisponiveis() {
         return capacidadeMaxima - consultarQuantidadeVeiculosEstacionados();
     }
@@ -79,6 +110,7 @@ public class Estacao implements Serializable{
     // ==================== CONSULTAR VEÍCULOS DISPONÍVEIS ====================
     // Status: IMPLEMENTADO
 
+    /** @return lista não modificável com os veículos estacionados que estão disponíveis */
     public List<Veiculo> consultarVeiculosDisponiveis() {
         List<Veiculo> disponiveis = new ArrayList<>();
 
@@ -95,14 +127,17 @@ public class Estacao implements Serializable{
     // ====================
     // Status: IMPLEMENTADO
 
+    /** @return quantos veículos estão na estação, em qualquer estado */
     public int consultarQuantidadeVeiculosEstacionados() {
         return veiculosEstacionados.size();
     }
 
+    /** @return o nome da estação */
     public String consultarNome() {
         return nome;
     }
 
+    /** @return a capacidade máxima de veículos da estação */
     public int consultarCapacidadeMaxima(){
         return capacidadeMaxima;
     }

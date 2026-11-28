@@ -11,6 +11,12 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Carteira de um usuário: guarda o saldo e o histórico de movimentações.
+ * <p>
+ * O saldo só é alterado por {@link #adicionarSaldo(Recarga)} e
+ * {@link #debitarValor(Viagem)}, e pode ficar negativo depois de uma viagem.
+ */
 public class Carteira implements Serializable {
 
     // ==================== CONSTANTES ====================
@@ -25,6 +31,7 @@ public class Carteira implements Serializable {
 
     // ==================== CONSTRUTOR ====================
     // Status: IMPLEMENTADO
+    /** Cria uma carteira com saldo zero e sem movimentações. */
     public Carteira() {
         this.saldoAtual = 0;
         this.historicoMovimentacoes = new ArrayList<>();
@@ -33,6 +40,12 @@ public class Carteira implements Serializable {
     // ==================== ADICIONAR SALDO ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Registra uma recarga e soma o valor ao saldo.
+     *
+     * @param recarga recarga a registrar
+     * @throws IllegalArgumentException se a recarga for nula
+     */
     public void adicionarSaldo(Recarga recarga) {
         if (recarga == null) {
             throw new IllegalArgumentException("A recarga não pode ser nula.");
@@ -45,6 +58,13 @@ public class Carteira implements Serializable {
     // ==================== DEBITAR VALOR ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Registra o pagamento de uma viagem e desconta o valor do saldo.
+     * O saldo pode ficar negativo.
+     *
+     * @param viagem viagem encerrada a pagar
+     * @throws IllegalArgumentException se a viagem for nula
+     */
     public void debitarValor(Viagem viagem) {
         if (viagem == null) {
             throw new IllegalArgumentException("A viagem não pode ser nula.");
@@ -57,6 +77,7 @@ public class Carteira implements Serializable {
     // ==================== CONSULTAR SALDO ATUAL ====================
     // Status: IMPLEMENTADO
 
+    /** @return o saldo atual da carteira */
     public double consultarSaldoAtual() {
         return saldoAtual;
     }
@@ -65,6 +86,9 @@ public class Carteira implements Serializable {
     // ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * @return lista não modificável com as movimentações, na ordem em que foram registradas
+     */
     public List<MovimentacaoFinanceira> consultarHistoricoMovimentacoes() {
         return Collections.unmodifiableList(new ArrayList<>(historicoMovimentacoes));
     }
@@ -72,6 +96,11 @@ public class Carteira implements Serializable {
     // ==================== VERIFICAR SALDO MÍNIMO ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Indica se o saldo permite iniciar uma viagem.
+     *
+     * @return {@code true} se o saldo for de pelo menos R$ 5,00
+     */
     public boolean temSaldoMinimo() {
         return saldoAtual >= SALDO_MINIMO;
     }

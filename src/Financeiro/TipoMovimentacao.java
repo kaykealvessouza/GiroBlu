@@ -1,6 +1,6 @@
-
 package Financeiro;
 
+/** Natureza de uma movimentação financeira: crédito ou débito. */
 public enum TipoMovimentacao {
 
     CREDITO("Crédito"),
@@ -12,6 +12,7 @@ public enum TipoMovimentacao {
         this.descricao = descricao;
     }
 
+    /** @return a descrição legível, usada na interface gráfica */
     @Override
     public String toString() {
         return descricao;
