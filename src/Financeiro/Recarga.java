@@ -16,7 +16,7 @@ public class Recarga implements MovimentacaoFinanceira, Serializable {
     private static final long serialVersionUID = 1L;
 
     // ==================== CONSTRUTOR ====================
-    // Status: IMPLEMENTADO / NÃO TESTADO
+    // Status: IMPLEMENTADO
 
     /**
      * Cria uma recarga.
