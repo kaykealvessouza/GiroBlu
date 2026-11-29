@@ -5,6 +5,14 @@ import java.io.Serializable;
 import Excecoes.OperacaoInvalidaException;
 import Excecoes.VeiculoIndisponivelException;
 
+/**
+ * Veículo disponível para aluguel no GiroBlu.
+ * <p>
+ * Concentra o que é comum a todos os veículos: código, modelo, estado e
+ * estação atual. Cada subclasse informa as próprias tarifas e o próprio tipo.
+ * O código é gerado automaticamente e nunca se repete.
+ */
+
 public abstract class Veiculo implements Serializable {
 
     // ==================== ATRIBUTOS ====================
@@ -19,6 +27,15 @@ public abstract class Veiculo implements Serializable {
 
     // ==================== CONSTRUTOR ====================
     // Status: IMPLEMENTADO
+
+    /**
+     * Cria um veículo disponível na estação informada, com código gerado
+     * automaticamente.
+     *
+     * @param modelo       modelo do veículo
+     * @param estacaoAtual estação onde o veículo está
+     * @throws IllegalArgumentException se o modelo for nulo ou vazio
+     */
 
     protected Veiculo(String modelo, Estacao estacaoAtual) {
         if (modelo == null || modelo.isBlank()) {
@@ -46,9 +63,15 @@ public abstract class Veiculo implements Serializable {
     public static void restaurarContador(int maiorCodigo) {
         contadorCodigo = maiorCodigo + 1;
     }
-    
+
     // ==================== CONSULTAR DISPONIBILIDADE ====================
     // Status: IMPLEMENTADO
+
+    /**
+     * Indica se o veículo pode ser liberado para uma viagem.
+     *
+     * @return {@code true} se o veículo estiver disponível
+     */
 
     public boolean podeSerLiberado() {
         return estadoAtual == EstadoVeiculo.DISPONIVEL;
@@ -57,6 +80,13 @@ public abstract class Veiculo implements Serializable {
 
     // ==================== INICIAR UTILIZAÇÃO ====================
     // Status: IMPLEMENTADO
+
+    /**
+     * Libera o veículo para uso: passa para "em uso" e deixa de estar em uma
+     * estação.
+     *
+     * @throws VeiculoIndisponivelException se o veículo não puder ser liberado
+     */
 
     public void iniciarUtilizacao() throws VeiculoIndisponivelException {
         if (!podeSerLiberado()) {
@@ -69,6 +99,15 @@ public abstract class Veiculo implements Serializable {
 
     // ==================== FINALIZAR UTILIZAÇÃO ====================
     // Status: IMPLEMENTADO
+
+    /**
+     * Devolve o veículo: volta a ficar disponível, na estação de destino.
+     *
+     * @param estacaoDestino estação onde o veículo foi devolvido
+     * @param minutos        duração da viagem em minutos
+     * @throws IllegalArgumentException se a estação for nula ou a duração não for
+     *                                  positiva
+     */
 
     public void finalizarUtilizacao(Estacao estacaoDestino, long minutos) {
         if (estacaoDestino == null) {
@@ -86,6 +125,12 @@ public abstract class Veiculo implements Serializable {
     // ==================== ENVIAR PARA MANUTENÇÃO ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Envia o veículo para manutenção. Se já estiver em manutenção, nada muda.
+     *
+     * @throws OperacaoInvalidaException se o veículo estiver em uso
+     */
+
     public void enviarParaManutencao() throws OperacaoInvalidaException {
         if (estadoAtual == EstadoVeiculo.EM_USO) {
             throw new OperacaoInvalidaException("O veículo está em uso!");
@@ -96,6 +141,12 @@ public abstract class Veiculo implements Serializable {
 
     // ==================== RETORNAR DA MANUTENÇÃO ====================
     // Status: IMPLEMENTADO
+
+    /**
+     * Retorna o veículo da manutenção, deixando-o disponível.
+     *
+     * @throws OperacaoInvalidaException se o veículo não estiver em manutenção
+     */
 
     public void retornarDaManutencao() throws OperacaoInvalidaException {
         if (estadoAtual != EstadoVeiculo.MANUTENCAO) {
@@ -108,6 +159,12 @@ public abstract class Veiculo implements Serializable {
     // ==================== RECARREGAR BATERIA ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Recarrega a bateria do veículo. Veículos sem bateria não permitem a operação.
+     *
+     * @throws OperacaoInvalidaException sempre, pois este veículo não tem bateria
+     */
+
     public void recarregarBateria() throws OperacaoInvalidaException {
         throw new OperacaoInvalidaException("Não possui bateria!");
     }
@@ -115,12 +172,20 @@ public abstract class Veiculo implements Serializable {
     // ==================== VERIFICAR DESCONTO UNIVERSITÁRIO ====================
     // Status: IMPLEMENTADO
 
+    /**
+     * Indica se o veículo aceita o desconto do plano universitário.
+     *
+     * @return {@code true} por padrão
+     */
+
     public boolean aceitaDescontoUniversitario() {
         return true;
     }
 
     // ==================== CONSULTAR DESCRIÇÃO ====================
     // Status: IMPLEMENTADO
+
+    /** @return descrição do veículo com código, tipo e modelo */
 
     public String consultarDescricao() {
         return String.format("%d - %s | Modelo: %s",
@@ -130,12 +195,16 @@ public abstract class Veiculo implements Serializable {
     // ==================== CONSULTAR ESTADO ATUAL ====================
     // Status: IMPLEMENTADO
 
+    /** @return o estado atual do veículo */
+
     public EstadoVeiculo consultarEstadoAtual() {
         return estadoAtual;
     }
 
     // ==================== CONSULTAR ESTAÇÃO ATUAL ====================
     // Status: IMPLEMENTADO
+
+    /** @return a estação atual, ou {@code null} se o veículo estiver em uso */
 
     public Estacao consultarEstacaoAtual() {
         return estacaoAtual;
@@ -144,12 +213,16 @@ public abstract class Veiculo implements Serializable {
     // ==================== CONSULTAR MODELO ====================
     // Status: IMPLEMENTADO
 
+    /** @return o modelo do veículo */
+
     public String consultarModelo() {
         return modelo;
     }
 
     // ==================== CONSULTAR CÓDIGO ====================
     // Status: IMPLEMENTADO
+
+    /** @return o código identificador do veículo */
 
     public int consultarCodigo() {
         return codigoIdentificador;
@@ -158,21 +231,29 @@ public abstract class Veiculo implements Serializable {
     // ==================== CONSULTAR BATERIA ====================
     // Status: IMPLEMENTADO
 
+    /** @return o nível de bateria, ou {@code -1} se o veículo não tiver bateria */
+
     public int consultarNivelBateria() {
         return -1;
     }
     // ==================== CONSULTAR TARIFA DE DESBLOQUEIO ====================
     // Status: DECLARADO
 
+    /** @return a tarifa cobrada para desbloquear o veículo */
+
     public abstract double consultarTarifaDeDesbloqueio();
 
     // ==================== CONSULTAR TARIFA POR MINUTO ====================
     // Status: DECLARADO
 
+    /** @return a tarifa cobrada por minuto de uso */
+
     public abstract double consultarTarifaPorMinuto();
 
     // ==================== CONSULTAR TIPO ====================
     // Status: DECLARADO
+
+    /** @return o tipo do veículo */
 
     public abstract TipoVeiculo consultarTipo();
 
